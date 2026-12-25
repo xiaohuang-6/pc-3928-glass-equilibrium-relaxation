@@ -1,0 +1,97 @@
+{
+  "problem_id": "PC-003928",
+  "slug": "pc-3928-glass-equilibrium-relaxation",
+  "file_count": 18,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7621,
+      "sha256": "2bacd1753171794b56d03ec282f1669083b4ddfe9173f61d5ce70496be8e3f8d"
+    },
+    {
+      "path": "check_output.txt",
+      "bytes": 3755,
+      "sha256": "559fe6749e854257912474ad5f3092f6d9ad74293dc5311e93625329be283f1f"
+    },
+    {
+      "path": "data/diag_kmc.cpp.gz",
+      "bytes": 8087,
+      "sha256": "b03e9b2194b38d34846f1791e4365efebac675cd08441e9f4c7a64d5ccbf5073"
+    },
+    {
+      "path": "data/diag_kmc.json.gz",
+      "bytes": 2544,
+      "sha256": "acd3819e42756a46e06bae9512ba6c69bd5cfcc9233df23a34cd54385949d1ae"
+    },
+    {
+      "path": "data/fixed_bench.json.gz",
+      "bytes": 2236,
+      "sha256": "6ac412d79ebb17a18f484d0831d98b644679721590bb373eaeb32684192a313c"
+    },
+    {
+      "path": "data/manifest.json",
+      "bytes": 2848,
+      "sha256": "8ce12635bfc59d5c6822b6d2b754fbe1897008c3b91af84660abeaec7cd37b27"
+    },
+    {
+      "path": "data/problem.json.gz",
+      "bytes": 941,
+      "sha256": "5d32ac9351caa4dd323b3f549d7c589eba2f93b9a2ab2cff01b1baee5e286c48"
+    },
+    {
+      "path": "data/results_0.json.gz",
+      "bytes": 246216,
+      "sha256": "3096a0ccbc3b913ff31ffe7441baa8fe34cc92a3ccdc4949ced5302405c672ab"
+    },
+    {
+      "path": "data/results_1.json.gz",
+      "bytes": 248146,
+      "sha256": "6ba7fa0df0a29d7a7f384e8daa17c135ab67e1adda59dff13b54c05a20703cc6"
+    },
+    {
+      "path": "data/results_2.json.gz",
+      "bytes": 249218,
+      "sha256": "2733ea7327a2c7490f6c9fc1e055dff786809da63cc8943291d681d15ef20c4e"
+    },
+    {
+      "path": "data/results_3.json.gz",
+      "bytes": 249823,
+      "sha256": "6033c58935df45394ffd2451a1d77027b435e7cf3232e9addc757ed2dfd912e9"
+    },
+    {
+      "path": "data/solve.cpp.gz",
+      "bytes": 3615,
+      "sha256": "24a4db060dd094b7087dbbfc86e64e87a51523a75b9b6ba2fd54089057bc28ed"
+    },
+    {
+      "path": "data/solve_fixed.cpp.gz",
+      "bytes": 6241,
+      "sha256": "a10ff66761b894d875ba9865792add794f971ca4199d60437cf71a3591b9bb55"
+    },
+    {
+      "path": "log.md",
+      "bytes": 3234,
+      "sha256": "a7efdbc934896f2b54baa903bbc511f40ab73bac694ccfb986119cfb184147d4"
+    },
+    {
+      "path": "proof.md",
+      "bytes": 15488,
+      "sha256": "620caec762dac809aa19603f57076bf40ecde76e42b578c41a25934aecd3577e"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 24515,
+      "sha256": "d4f5415daf5d37c1c4829e7bebc6734ba9309981d5e709485abe16e5f983dc51"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 25090,
+      "sha256": "4ebd11ea4d158af9d767e0cdde76633c098633ca67faef92517e107751b1ed2a"
+    },
+    {
+      "path": "verify.sh",
+      "bytes": 100,
+      "sha256": "a47f07c16da5125ba3efe9243963e66f1a223dd6b5134f7fda2f3bc86e7b0a1c"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+PC-3928 VERIFICATION SUMMARY
+manifest: 10 files, 1017067 bytes gz / 2517934 bytes raw [PASS]
+potential_C2: v(1)=0.5958195256 v(rc-1e-4)=1.576667e-11 v'(rc-1e-4)=-4.732117e-07 v''(rc-1e-4)=0.009463 [PASS]
+cutoff_geom: max(rc+step)^2 = 4.41012 < 6.0 (N=125,216,512) [PASS]
+archive_512_replicas: unique_seeds=512 bad_numeric=0 final_sweeps=5221.2 (missing 6000 endpoint) [PASS]
+archive_end_chi2(df=8): Fs=8.75 E=3.70 [PASS]
+  T=0.065 N=125: E_ref=0.28784+/-0.00116 Cv=2.553 Fs_end=(0.7158,0.6744) cens=(64,61)/64 zFs=-2.18 zE=+0.11 wall=(6.63s,65.24s) orig_bkl_slowdown=9.84x
+  T=0.065 N=216: E_ref=0.28752+/-0.00084 Cv=2.316 Fs_end=(0.7532,0.7479) cens=(64,64)/64 zFs=-0.37 zE=-0.74 wall=(15.80s,153.28s) orig_bkl_slowdown=9.70x
+  T=0.090 N=125: E_ref=0.34129+/-0.00149 Cv=2.190 Fs_end=(0.4953,0.5322) cens=(49,53)/64 zFs=+1.23 zE=+0.78 wall=(6.76s,89.62s) orig_bkl_slowdown=13.26x
+  T=0.090 N=216: E_ref=0.34218+/-0.00123 Cv=2.577 Fs_end=(0.5939,0.6009) cens=(58,59)/64 zFs=+0.34 zE=-0.30 wall=(16.08s,210.66s) orig_bkl_slowdown=13.10x
+  T=0.115 N=125: E_ref=0.39384+/-0.00180 Cv=1.958 Fs_end=(0.3746,0.3344) cens=(32,28)/64 zFs=-1.36 zE=+1.09 wall=(6.94s,108.77s) orig_bkl_slowdown=15.67x
+  T=0.115 N=216: E_ref=0.39688+/-0.00146 Cv=2.230 Fs_end=(0.4244,0.4176) cens=(43,40)/64 zFs=-0.31 zE=-0.07 wall=(16.30s,254.55s) orig_bkl_slowdown=15.62x
+  T=0.140 N=125: E_ref=0.44725+/-0.00229 Cv=2.150 Fs_end=(0.2236,0.2142) cens=(9,3)/64 zFs=-0.46 zE=+0.38 wall=(6.97s,124.37s) orig_bkl_slowdown=17.84x
+  T=0.140 N=216: E_ref=0.44480+/-0.00149 Cv=1.559 Fs_end=(0.2608,0.2557) cens=(8,11)/64 zFs=-0.30 zE=-1.05 wall=(16.55s,292.32s) orig_bkl_slowdown=17.67x
+thermo_N125: dE/dT(0.090-0.115)=2.102 dE/dT(0.115-0.140)=2.137 Cv_ex_mean(0.090-0.140)=2.099
+thermo_N216: dE/dT(0.090-0.115)=2.188 dE/dT(0.115-0.140)=1.917 Cv_ex_mean(0.090-0.140)=2.122
+rate_db_T0.065: max_db_log_err=1.11e-16 max_rt_err=4.44e-16 max_w_err=0.0 max_a_err=0.0 nupd_ratio=5.41x (63.31/11.70) min_rs=0.9779
+rate_db_T0.140: max_db_log_err=2.22e-16 max_rt_err=4.44e-16 max_w_err=0.0 max_a_err=0.0 nupd_ratio=5.47x (63.44/11.61) min_rs=0.9602
+disc6_vs_cont12_T0.140_N125: E/N=(0.44712,0.44723) gr_mean=0.00339 gr_max=0.01261 Q6_g=(0.0480,0.0471) com_msd_6000sw=0.10301 exp(-k2*msd/6)=0.4312 [PASS]
+paired_equiv_512rep: all |z_Fs|, |z_E|, |z_acc| < 3.0 across T in {0.065, 0.140}, sweeps in {1,2,4,10} [PASS]
+fixed_bench_crossover_N125 (500 sw, orig_metrop/fair_metrop pair_calls=3.500x exact):
+  T=0.015 p_acc=0.0062: om=0.6062s ob=0.2058s fm=0.1844s fb=0.0029s ob/fb=71.0x fm/fb=63.60x pc_fm/pc_fb=131.15x err=0.00e+00
+  T=0.030 p_acc=0.0481: om=0.6135s ob=1.8570s fm=0.1846s fb=0.0215s ob/fb=86.5x fm/fb=8.60x pc_fm/pc_fb=14.57x err=2.22e-15
+  T=0.045 p_acc=0.0925: om=0.6126s ob=3.5878s fm=0.1864s fb=0.0485s ob/fb=73.9x fm/fb=3.84x pc_fm/pc_fb=7.41x err=6.33e-15
+  T=0.065 p_acc=0.1440: om=0.5953s ob=5.7102s fm=0.1898s fb=0.0752s ob/fb=76.0x fm/fb=2.53x pc_fm/pc_fb=4.29x err=7.11e-15
+  T=0.090 p_acc=0.1996: om=0.6132s ob=7.6175s fm=0.1868s fb=0.1149s ob/fb=66.3x fm/fb=1.63x pc_fm/pc_fb=2.87x err=1.33e-14
+  T=0.115 p_acc=0.2391: om=0.6107s ob=9.3620s fm=0.1852s fb=0.1389s ob/fb=67.4x fm/fb=1.33x pc_fm/pc_fb=2.41x err=1.02e-14
+  T=0.140 p_acc=0.2720: om=0.6284s ob=10.5494s fm=0.1854s fb=0.1632s ob/fb=64.6x fm/fb=1.14x pc_fm/pc_fb=2.01x err=8.55e-15
+com_drift_T0.140_N125: uncensored=8/16 tau_raw=1758.2 tau_com=3625.1 ratio=2.210x
+com_drift_T0.140_N216: uncensored=7/16 tau_raw=3106.3 tau_com=4201.1 ratio=1.473x
+tamper_tests: 10/10 rejected (nan_in_chain_fs, unphysical_fs_gt_1, duplicate_seed, alg1_alg0_fs_bias, energy_drift_q4_vs_ref, db_log_error_violation, bkl_rate_cache_drift, boltzmann_eq_E_mismatch, pair_calls_ratio_break, manifest_sha256_mismatch) [PASS]
+ALL_CHECKS_PASSED
