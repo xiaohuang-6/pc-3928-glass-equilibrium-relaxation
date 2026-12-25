@@ -5,13 +5,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 7621,
-      "sha256": "2bacd1753171794b56d03ec282f1669083b4ddfe9173f61d5ce70496be8e3f8d"
+      "bytes": 9545,
+      "sha256": "6182915468972e35875a4aedf71d5b157104f64cb6f8ed88a0fb89ff9bae2000"
     },
     {
       "path": "check_output.txt",
-      "bytes": 3755,
-      "sha256": "559fe6749e854257912474ad5f3092f6d9ad74293dc5311e93625329be283f1f"
+      "bytes": 4722,
+      "sha256": "deced32deac2aa5acfd46d764ba6480ed19e4c8967c2a5d398709e201dbd91e3"
     },
     {
       "path": "data/diag_kmc.cpp.gz",
@@ -25,13 +25,13 @@
     },
     {
       "path": "data/fixed_bench.json.gz",
-      "bytes": 2236,
-      "sha256": "6ac412d79ebb17a18f484d0831d98b644679721590bb373eaeb32684192a313c"
+      "bytes": 2642,
+      "sha256": "c237a23065214ba3b031d563da4e361abd29e195b78c322e147d7c57b0418cec"
     },
     {
       "path": "data/manifest.json",
-      "bytes": 2848,
-      "sha256": "8ce12635bfc59d5c6822b6d2b754fbe1897008c3b91af84660abeaec7cd37b27"
+      "bytes": 2849,
+      "sha256": "5071d53974de7960569fc0c1396b2349e5fd64fdb2d12cfda1c1196c2bd84aa7"
     },
     {
       "path": "data/problem.json.gz",
@@ -65,28 +65,28 @@
     },
     {
       "path": "data/solve_fixed.cpp.gz",
-      "bytes": 6241,
-      "sha256": "a10ff66761b894d875ba9865792add794f971ca4199d60437cf71a3591b9bb55"
+      "bytes": 6741,
+      "sha256": "da083fd1f2823c9321a0315aef46060205679c9903ec81584e6d55b3fe504e78"
     },
     {
       "path": "log.md",
-      "bytes": 3234,
-      "sha256": "a7efdbc934896f2b54baa903bbc511f40ab73bac694ccfb986119cfb184147d4"
+      "bytes": 4576,
+      "sha256": "4ac89740b6ac6ce9797b1f5e4a0ab51941a9ef308105fd064e9cbd3bad97f5ed"
     },
     {
       "path": "proof.md",
-      "bytes": 15488,
-      "sha256": "620caec762dac809aa19603f57076bf40ecde76e42b578c41a25934aecd3577e"
+      "bytes": 21649,
+      "sha256": "1b545141af6dca459af92ac1aae2aa2dea3a3d0a38526330fdf70fefe4c8447c"
     },
     {
       "path": "summary.json",
-      "bytes": 24515,
-      "sha256": "d4f5415daf5d37c1c4829e7bebc6734ba9309981d5e709485abe16e5f983dc51"
+      "bytes": 31332,
+      "sha256": "7fbfc478ca75fdf5bf969da344eb4664f08fb8c9ede7e1a4e0fdcbbfac741bf8"
     },
     {
       "path": "verify.py",
-      "bytes": 25090,
-      "sha256": "4ebd11ea4d158af9d767e0cdde76633c098633ca67faef92517e107751b1ed2a"
+      "bytes": 30155,
+      "sha256": "5153cfac20fb80ebcaa29c6fbdfbef847888c54bb5bd126905230c695d88f2c0"
     },
     {
       "path": "verify.sh",

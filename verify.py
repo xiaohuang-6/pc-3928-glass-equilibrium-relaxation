@@ -15,10 +15,12 @@ Validates:
      (E/N, g(r), Q6_g, min r/sigma), L/2-truncated peak() artifact vs reciprocal S(q),
      and COM MSD attenuation factor exp(-k^2 <dR_com^2> / 6).
   5. Fixed/extended benchmark (fixed_bench.json.gz): exact 3.5x pair_calls fix
-     (orig_metrop / fair_metrop), fast_bkl cache error <= 1e-12, crossover regime
-     (orig_bkl vs orig_metrop, fair_metrop, fast_bkl), N=216 scaling, and COM drift
-     tau_com / tau_raw amplification at T=0.140.
-  6. Ten fail-closed tamper tests perturbing real observables and hashes.
+     (orig_metrop / fair_metrop), exact same-Verlet-list Metropolis baseline
+     (verlet_metrop) trajectory identity vs fair_metrop, fast_bkl cache error <= 1e-12,
+     explicit prep sweep counts (9000 crossover, 7200 com_drift and N=216) and
+     not-shown-equilibrated labels for T <= 0.065, equal-list crossover regime
+     (verlet_metrop vs fast_bkl), N=216 scaling, and COM drift tau_com / tau_raw at T=0.140.
+  6. Twelve fail-closed tamper tests perturbing real observables, invariants, and hashes.
 """
 
 import copy
@@ -316,40 +318,78 @@ def check_fixed_bench(fb):
     assert fb["step"] == 0.09, "wrong step size"
     assert len(fb["crossover"]) == 7, "expected 7 crossover temperatures"
     for row in fb["crossover"]:
+        assert row["prep_anneal_per_step"] == 250 and row["prep_eq_sweeps"] == 5000
+        assert row["prep_sweeps_total"] == 9000, f"unexpected crossover prep_sweeps_total: {row['prep_sweeps_total']}"
+        expected_eq = "not_shown_equilibrated" if row["T"] <= 0.0651 else "archive_equil_T_range_shorter_prep"
+        assert row["equil_status"] == expected_eq, f"wrong equil_status at T={row['T']}: {row['equil_status']}"
         algos = {a["name"]: a for a in row["algos"]}
-        assert set(algos.keys()) == {"orig_metrop", "orig_bkl", "fair_metrop", "fast_bkl"}
-        om, ob, fm, fbkl = algos["orig_metrop"], algos["orig_bkl"], algos["fair_metrop"], algos["fast_bkl"]
+        assert set(algos.keys()) == {"orig_metrop", "orig_bkl", "fair_metrop", "fast_bkl", "verlet_metrop"}
+        om, ob, fm, fbkl, vm = (
+            algos["orig_metrop"], algos["orig_bkl"], algos["fair_metrop"],
+            algos["fast_bkl"], algos["verlet_metrop"],
+        )
         # Exact mathematical operation ratio: orig_metrop evaluates 1+6=7 local() vs 2 in fair_metrop
         ratio_pc = om["pair_calls"] / fm["pair_calls"]
         assert abs(ratio_pc - 3.5) < 1e-12, f"orig_metrop/fair_metrop pair_calls ratio != 3.5: {ratio_pc}"
         assert fbkl["max_cache_err"] < 1e-12, f"fast_bkl cache drift: {fbkl['max_cache_err']}"
-        assert fbkl["pair_calls"] < fm["pair_calls"], f"fast_bkl did not save pair_calls at T={row['T']}"
+        assert fbkl["pair_calls"] < fm["pair_calls"], f"fast_bkl did not save pair_calls vs fair_metrop at T={row['T']}"
         assert fbkl["pair_calls"] < ob["pair_calls"], f"fast_bkl did not save pair_calls vs orig_bkl at T={row['T']}"
+        assert vm["pair_calls"] < fm["pair_calls"], f"verlet_metrop did not save pair_calls vs fair_metrop at T={row['T']}"
+        # Paired-seed exactness: verlet_metrop uses the same Verlet list as fast_bkl and matches O(N) fair_metrop
+        assert abs(vm["E_end"] - fm["E_end"]) < 1e-11, f"verlet_metrop E_end mismatch at T={row['T']}"
+        assert abs(vm["fs_raw_end"] - fm["fs_raw_end"]) < 1e-11, f"verlet_metrop fs_raw_end mismatch at T={row['T']}"
+        assert abs(vm["fs_com_end"] - fm["fs_com_end"]) < 1e-11, f"verlet_metrop fs_com_end mismatch at T={row['T']}"
+        assert vm["n_acc"] == fm["n_acc"], f"verlet_metrop n_acc mismatch at T={row['T']}"
         if row["T"] <= 0.015:
             assert ob["pair_calls"] < om["pair_calls"], "expected orig_bkl < orig_metrop at T=0.015"
         if row["T"] >= 0.030:
             assert ob["pair_calls"] > om["pair_calls"], "expected orig_bkl > orig_metrop for T>=0.030"
-        # p_acc agreement across all 4 identical-chain implementations
+        # Equal-list crossover (pair_calls): fast_bkl cheaper for T<=0.045, verlet_metrop cheaper for T>=0.065
+        if row["T"] <= 0.045:
+            assert fbkl["pair_calls"] < vm["pair_calls"], f"expected fast_bkl < verlet_metrop at T={row['T']}"
+        if row["T"] >= 0.065:
+            assert vm["pair_calls"] < fbkl["pair_calls"], f"expected verlet_metrop < fast_bkl at T={row['T']}"
+        # p_acc agreement across all 5 identical-chain implementations
         pvals = [a["p_acc"] for a in algos.values()]
         assert max(pvals) - min(pvals) < 0.02, f"p_acc spread too large at T={row['T']}: {pvals}"
 
-    # N=216 single-thread check
+    # N=216 single-thread check (7,200 swap-MC prep sweeps)
     assert len(fb["n216_single_thread"]) == 2
     for row in fb["n216_single_thread"]:
+        assert row["prep_anneal_per_step"] == 200 and row["prep_eq_sweeps"] == 4000
+        assert row["prep_sweeps_total"] == 7200
+        expected_eq = "not_shown_equilibrated" if row["T"] <= 0.0651 else "archive_equil_T_range_shorter_prep"
+        assert row["equil_status"] == expected_eq
         algos = {a["name"]: a for a in row["algos"]}
-        assert abs(algos["orig_metrop"]["pair_calls"] / algos["fair_metrop"]["pair_calls"] - 3.5) < 1e-12
-        assert algos["fast_bkl"]["max_cache_err"] < 1e-12
-        assert algos["fast_bkl"]["wall_s"] < algos["fair_metrop"]["wall_s"]
-        assert algos["orig_bkl"]["wall_s"] > 8.0 * algos["orig_metrop"]["wall_s"]
+        assert set(algos.keys()) == {"orig_metrop", "orig_bkl", "fair_metrop", "fast_bkl", "verlet_metrop"}
+        om, ob, fm, fbkl, vm = (
+            algos["orig_metrop"], algos["orig_bkl"], algos["fair_metrop"],
+            algos["fast_bkl"], algos["verlet_metrop"],
+        )
+        assert abs(om["pair_calls"] / fm["pair_calls"] - 3.5) < 1e-12
+        assert fbkl["max_cache_err"] < 1e-12
+        assert fbkl["pair_calls"] < fm["pair_calls"]
+        assert ob["pair_calls"] > 8.0 * om["pair_calls"]
+        assert abs(vm["E_end"] - fm["E_end"]) < 1e-11
+        assert abs(vm["fs_raw_end"] - fm["fs_raw_end"]) < 1e-11
+        assert abs(vm["fs_com_end"] - fm["fs_com_end"]) < 1e-11
+        assert vm["n_acc"] == fm["n_acc"]
+        # Equal-list at N=216: verlet_metrop uses fewer pair_calls than fast_bkl at both T=0.065 and T=0.140
+        assert vm["pair_calls"] < fbkl["pair_calls"], f"expected verlet_metrop < fast_bkl at N=216 T={row['T']}"
 
-    # COM drift N scaling
+    # COM drift N scaling (7,200 swap-MC prep sweeps at T=0.140, both N=125 and N=216)
     cd = {r["N"]: r for r in fb["com_drift_N_scaling"]}
     assert set(cd.keys()) == {125, 216}
     assert cd[125]["tau_com_over_raw_mean"] > cd[216]["tau_com_over_raw_mean"] > 1.0, \
         "expected COM drift ratio to decrease with N and stay > 1"
     for r in cd.values():
+        assert r["prep_anneal_per_step"] == 200 and r["prep_eq_sweeps"] == 4000
+        assert r["prep_sweeps_total"] == 7200
         assert r["max_fast_bkl_cache_err"] < 1e-12
-        assert r["fast_bkl_pair_calls"] < r["fair_metrop_pair_calls"]
+        assert r["verlet_vs_fair_max_dE"] < 1e-11
+        assert r["verlet_vs_fair_max_dFs"] < 1e-11
+        assert r["verlet_vs_fair_max_dn_acc"] == 0
+        assert r["verlet_metrop_pair_calls"] < r["fast_bkl_pair_calls"] < r["fair_metrop_pair_calls"]
     return True
 
 
@@ -432,6 +472,18 @@ def run_tamper_tests(shards, diag, fb):
         assert sha256_bytes(raw) == bad_sha
     passed.append(expect_fail("manifest_sha256_mismatch", t10))
 
+    def t11():
+        f = copy.deepcopy(fb)
+        f["crossover"][3]["algos"][4]["E_end"] += 1e-3
+        check_fixed_bench(f)
+    passed.append(expect_fail("verlet_metrop_E_mismatch", t11))
+
+    def t12():
+        f = copy.deepcopy(fb)
+        f["crossover"][0]["equil_status"] = "equilibrated"
+        check_fixed_bench(f)
+    passed.append(expect_fail("low_T_equil_label_tamper", t12))
+
     return passed
 
 
@@ -480,26 +532,44 @@ def main():
         f"exp(-k2*msd/6)={diag_info['com_drift_factor_6000sw_k7']:.4f} [PASS]"
     )
     print("paired_equiv_512rep: all |z_Fs|, |z_E|, |z_acc| < 3.0 across T in {0.065, 0.140}, sweeps in {1,2,4,10} [PASS]")
-    print("fixed_bench_crossover_N125 (500 sw, orig_metrop/fair_metrop pair_calls=3.500x exact):")
+    print("fixed_bench_crossover_N125 (500 sw, prep=9000 swap sw, orig_metrop/fair_metrop pair_calls=3.500x exact, verlet_metrop==fair_metrop):")
     for row in fb["crossover"]:
         a = {x["name"]: x for x in row["algos"]}
+        eq_tag = " [not_shown_equil]" if row["equil_status"] == "not_shown_equilibrated" else " [arc_T_range_9k]"
         print(
-            f"  T={row['T']:.3f} p_acc={a['fair_metrop']['p_acc']:.4f}: "
+            f"  T={row['T']:.3f} p_acc={a['fair_metrop']['p_acc']:.4f}{eq_tag}: "
             f"om={a['orig_metrop']['wall_s']:.4f}s ob={a['orig_bkl']['wall_s']:.4f}s "
-            f"fm={a['fair_metrop']['wall_s']:.4f}s fb={a['fast_bkl']['wall_s']:.4f}s "
-            f"ob/fb={a['orig_bkl']['wall_s']/a['fast_bkl']['wall_s']:.1f}x "
-            f"fm/fb={a['fair_metrop']['wall_s']/a['fast_bkl']['wall_s']:.2f}x "
-            f"pc_fm/pc_fb={a['fair_metrop']['pair_calls']/a['fast_bkl']['pair_calls']:.2f}x "
+            f"fm={a['fair_metrop']['wall_s']:.4f}s vm={a['verlet_metrop']['wall_s']:.4f}s fb={a['fast_bkl']['wall_s']:.4f}s "
+            f"ob/fb_pc={a['orig_bkl']['pair_calls']/a['fast_bkl']['pair_calls']:.1f}x "
+            f"fm/fb_pc={a['fair_metrop']['pair_calls']/a['fast_bkl']['pair_calls']:.2f}x "
+            f"vm/fb_pc={a['verlet_metrop']['pair_calls']/a['fast_bkl']['pair_calls']:.2f}x "
+            f"fm/vm_pc={a['fair_metrop']['pair_calls']/a['verlet_metrop']['pair_calls']:.2f}x "
+            f"err={a['fast_bkl']['max_cache_err']:.2e}"
+        )
+    print("fixed_bench_n216 (250 sw, prep=7200 swap sw, verlet_metrop==fair_metrop):")
+    for row in fb["n216_single_thread"]:
+        a = {x["name"]: x for x in row["algos"]}
+        eq_tag = " [not_shown_equil]" if row["equil_status"] == "not_shown_equilibrated" else " [arc_T_range_7.2k]"
+        print(
+            f"  T={row['T']:.3f} p_acc={a['fair_metrop']['p_acc']:.4f}{eq_tag}: "
+            f"om={a['orig_metrop']['wall_s']:.4f}s ob={a['orig_bkl']['wall_s']:.4f}s "
+            f"fm={a['fair_metrop']['wall_s']:.4f}s vm={a['verlet_metrop']['wall_s']:.4f}s fb={a['fast_bkl']['wall_s']:.4f}s "
+            f"ob/fb_pc={a['orig_bkl']['pair_calls']/a['fast_bkl']['pair_calls']:.1f}x "
+            f"fm/fb_pc={a['fair_metrop']['pair_calls']/a['fast_bkl']['pair_calls']:.2f}x "
+            f"vm/fb_pc={a['verlet_metrop']['pair_calls']/a['fast_bkl']['pair_calls']:.2f}x "
+            f"fm/vm_pc={a['fair_metrop']['pair_calls']/a['verlet_metrop']['pair_calls']:.2f}x "
             f"err={a['fast_bkl']['max_cache_err']:.2e}"
         )
     cd = fb["com_drift_N_scaling"]
     for r in cd:
         print(
-            f"com_drift_T0.140_N{r['N']}: uncensored={r['uncensored']}/{r['NR']} "
+            f"com_drift_T0.140_N{r['N']} (prep={r['prep_sweeps_total']} swap sw): uncensored={r['uncensored']}/{r['NR']} "
             f"tau_raw={r['tau_raw_mean']:.1f} tau_com={r['tau_com_mean']:.1f} "
-            f"ratio={r['tau_com_over_raw_mean']:.3f}x"
+            f"ratio={r['tau_com_over_raw_mean']:.3f}x "
+            f"vm/fb_pc={r['verlet_metrop_pair_calls']/r['fast_bkl_pair_calls']:.3f}x "
+            f"vm_vs_fm_dE={r['verlet_vs_fair_max_dE']:.1e}"
         )
-    print(f"tamper_tests: {len(tamper)}/10 rejected ({', '.join(tamper)}) [PASS]")
+    print(f"tamper_tests: {len(tamper)}/12 rejected ({', '.join(tamper)}) [PASS]")
     print("ALL_CHECKS_PASSED")
 
 

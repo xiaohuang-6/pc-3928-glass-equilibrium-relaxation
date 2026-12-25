@@ -1,8 +1,8 @@
 {
   "problem_id": "PC-003928",
   "file_count": 10,
-  "total_gz_bytes": 1017067,
-  "total_raw_bytes": 2517934,
+  "total_gz_bytes": 1017973,
+  "total_raw_bytes": 2524730,
   "files": [
     {
       "file": "diag_kmc.cpp.gz",
@@ -20,10 +20,10 @@
     },
     {
       "file": "fixed_bench.json.gz",
-      "gz_bytes": 2236,
-      "gz_sha256": "6ac412d79ebb17a18f484d0831d98b644679721590bb373eaeb32684192a313c",
-      "raw_bytes": 8344,
-      "raw_sha256": "8c49872a7169bc3f6d767616ffda04621d6443d13a3c4570ab2058f326e2756e"
+      "gz_bytes": 2642,
+      "gz_sha256": "c237a23065214ba3b031d563da4e361abd29e195b78c322e147d7c57b0418cec",
+      "raw_bytes": 11732,
+      "raw_sha256": "3ef392acbe85cc561c8716a867f2983c4da136162ec8e5c5bf87db62b4373c2f"
     },
     {
       "file": "problem.json.gz",
@@ -69,10 +69,10 @@
     },
     {
       "file": "solve_fixed.cpp.gz",
-      "gz_bytes": 6241,
-      "gz_sha256": "a10ff66761b894d875ba9865792add794f971ca4199d60437cf71a3591b9bb55",
-      "raw_bytes": 22043,
-      "raw_sha256": "d74bb5334b1e4d42a82674794e36b28c0fa86cca3c84c3d355e49db0ead5cb22"
+      "gz_bytes": 6741,
+      "gz_sha256": "da083fd1f2823c9321a0315aef46060205679c9903ec81584e6d55b3fe504e78",
+      "raw_bytes": 25451,
+      "raw_sha256": "675b77cfe723d8d533c8d5ea6e21c24644c15c0c9220737f5d092b5d76b45c53"
     }
   ]
 }

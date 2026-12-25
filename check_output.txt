@@ -1,5 +1,5 @@
 PC-3928 VERIFICATION SUMMARY
-manifest: 10 files, 1017067 bytes gz / 2517934 bytes raw [PASS]
+manifest: 10 files, 1017973 bytes gz / 2524730 bytes raw [PASS]
 potential_C2: v(1)=0.5958195256 v(rc-1e-4)=1.576667e-11 v'(rc-1e-4)=-4.732117e-07 v''(rc-1e-4)=0.009463 [PASS]
 cutoff_geom: max(rc+step)^2 = 4.41012 < 6.0 (N=125,216,512) [PASS]
 archive_512_replicas: unique_seeds=512 bad_numeric=0 final_sweeps=5221.2 (missing 6000 endpoint) [PASS]
@@ -18,15 +18,18 @@ rate_db_T0.065: max_db_log_err=1.11e-16 max_rt_err=4.44e-16 max_w_err=0.0 max_a_
 rate_db_T0.140: max_db_log_err=2.22e-16 max_rt_err=4.44e-16 max_w_err=0.0 max_a_err=0.0 nupd_ratio=5.47x (63.44/11.61) min_rs=0.9602
 disc6_vs_cont12_T0.140_N125: E/N=(0.44712,0.44723) gr_mean=0.00339 gr_max=0.01261 Q6_g=(0.0480,0.0471) com_msd_6000sw=0.10301 exp(-k2*msd/6)=0.4312 [PASS]
 paired_equiv_512rep: all |z_Fs|, |z_E|, |z_acc| < 3.0 across T in {0.065, 0.140}, sweeps in {1,2,4,10} [PASS]
-fixed_bench_crossover_N125 (500 sw, orig_metrop/fair_metrop pair_calls=3.500x exact):
-  T=0.015 p_acc=0.0062: om=0.6062s ob=0.2058s fm=0.1844s fb=0.0029s ob/fb=71.0x fm/fb=63.60x pc_fm/pc_fb=131.15x err=0.00e+00
-  T=0.030 p_acc=0.0481: om=0.6135s ob=1.8570s fm=0.1846s fb=0.0215s ob/fb=86.5x fm/fb=8.60x pc_fm/pc_fb=14.57x err=2.22e-15
-  T=0.045 p_acc=0.0925: om=0.6126s ob=3.5878s fm=0.1864s fb=0.0485s ob/fb=73.9x fm/fb=3.84x pc_fm/pc_fb=7.41x err=6.33e-15
-  T=0.065 p_acc=0.1440: om=0.5953s ob=5.7102s fm=0.1898s fb=0.0752s ob/fb=76.0x fm/fb=2.53x pc_fm/pc_fb=4.29x err=7.11e-15
-  T=0.090 p_acc=0.1996: om=0.6132s ob=7.6175s fm=0.1868s fb=0.1149s ob/fb=66.3x fm/fb=1.63x pc_fm/pc_fb=2.87x err=1.33e-14
-  T=0.115 p_acc=0.2391: om=0.6107s ob=9.3620s fm=0.1852s fb=0.1389s ob/fb=67.4x fm/fb=1.33x pc_fm/pc_fb=2.41x err=1.02e-14
-  T=0.140 p_acc=0.2720: om=0.6284s ob=10.5494s fm=0.1854s fb=0.1632s ob/fb=64.6x fm/fb=1.14x pc_fm/pc_fb=2.01x err=8.55e-15
-com_drift_T0.140_N125: uncensored=8/16 tau_raw=1758.2 tau_com=3625.1 ratio=2.210x
-com_drift_T0.140_N216: uncensored=7/16 tau_raw=3106.3 tau_com=4201.1 ratio=1.473x
-tamper_tests: 10/10 rejected (nan_in_chain_fs, unphysical_fs_gt_1, duplicate_seed, alg1_alg0_fs_bias, energy_drift_q4_vs_ref, db_log_error_violation, bkl_rate_cache_drift, boltzmann_eq_E_mismatch, pair_calls_ratio_break, manifest_sha256_mismatch) [PASS]
+fixed_bench_crossover_N125 (500 sw, prep=9000 swap sw, orig_metrop/fair_metrop pair_calls=3.500x exact, verlet_metrop==fair_metrop):
+  T=0.015 p_acc=0.0062 [not_shown_equil]: om=1.7175s ob=0.6792s fm=0.4154s vm=0.1104s fb=0.0024s ob/fb_pc=154.3x fm/fb_pc=131.15x vm/fb_pc=22.08x fm/vm_pc=5.94x err=0.00e+00
+  T=0.030 p_acc=0.0481 [not_shown_equil]: om=1.6879s ob=5.6983s fm=0.5069s vm=0.1166s fb=0.0877s ob/fb_pc=154.6x fm/fb_pc=14.57x vm/fb_pc=2.59x fm/vm_pc=5.62x err=2.22e-15
+  T=0.045 p_acc=0.0925 [not_shown_equil]: om=2.0841s ob=14.2899s fm=0.6953s vm=0.2152s fb=0.2003s ob/fb_pc=152.1x fm/fb_pc=7.41x vm/fb_pc=1.44x fm/vm_pc=5.13x err=6.33e-15
+  T=0.065 p_acc=0.1440 [not_shown_equil]: om=2.6907s ob=44.0977s fm=1.3018s vm=0.5848s fb=0.6102s ob/fb_pc=140.4x fm/fb_pc=4.29x vm/fb_pc=0.97x fm/vm_pc=4.42x err=7.11e-15
+  T=0.090 p_acc=0.1996 [arc_T_range_9k]: om=4.6005s ob=32.2002s fm=0.5276s vm=0.2054s fb=0.3716s ob/fb_pc=125.9x fm/fb_pc=2.87x vm/fb_pc=0.75x fm/vm_pc=3.83x err=1.33e-14
+  T=0.115 p_acc=0.2391 [arc_T_range_9k]: om=1.9093s ob=47.0801s fm=0.8229s vm=0.4140s fb=0.8013s ob/fb_pc=129.6x fm/fb_pc=2.41x vm/fb_pc=0.67x fm/vm_pc=3.58x err=1.02e-14
+  T=0.140 p_acc=0.2720 [arc_T_range_9k]: om=3.7953s ob=24.4236s fm=0.3250s vm=0.2032s fb=0.3629s ob/fb_pc=121.6x fm/fb_pc=2.01x vm/fb_pc=0.61x fm/vm_pc=3.28x err=8.55e-15
+fixed_bench_n216 (250 sw, prep=7200 swap sw, verlet_metrop==fair_metrop):
+  T=0.065 p_acc=0.1488 [not_shown_equil]: om=2.5722s ob=15.2650s fm=0.2467s vm=0.0638s fb=0.0834s ob/fb_pc=184.4x fm/fb_pc=5.64x vm/fb_pc=0.92x fm/vm_pc=6.12x err=8.55e-15
+  T=0.140 p_acc=0.2730 [arc_T_range_7.2k]: om=0.8859s ob=15.6796s fm=0.2581s vm=0.1033s fb=0.1900s ob/fb_pc=155.7x fm/fb_pc=2.50x vm/fb_pc=0.72x fm/vm_pc=3.49x err=9.55e-15
+com_drift_T0.140_N125 (prep=7200 swap sw): uncensored=8/16 tau_raw=1758.2 tau_com=3625.1 ratio=2.210x vm/fb_pc=0.635x vm_vs_fm_dE=0.0e+00
+com_drift_T0.140_N216 (prep=7200 swap sw): uncensored=7/16 tau_raw=3106.3 tau_com=4201.1 ratio=1.473x vm/fb_pc=0.719x vm_vs_fm_dE=0.0e+00
+tamper_tests: 12/12 rejected (nan_in_chain_fs, unphysical_fs_gt_1, duplicate_seed, alg1_alg0_fs_bias, energy_drift_q4_vs_ref, db_log_error_violation, bkl_rate_cache_drift, boltzmann_eq_E_mismatch, pair_calls_ratio_break, manifest_sha256_mismatch, verlet_metrop_E_mismatch, low_T_equil_label_tamper) [PASS]
 ALL_CHECKS_PASSED
